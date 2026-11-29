@@ -193,7 +193,7 @@ RSpec.describe 'bit_field/type/wo' do
           .i_value            ('0),
           .i_mask             ('1),
           .o_value            (o_register_0_bit_field_0),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -218,7 +218,7 @@ RSpec.describe 'bit_field/type/wo' do
           .i_value            ('0),
           .i_mask             ('1),
           .o_value            (o_register_0_bit_field_1),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -243,7 +243,7 @@ RSpec.describe 'bit_field/type/wo' do
           .i_value            ('0),
           .i_mask             ('1),
           .o_value            (o_register_1_bit_field_0),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -268,7 +268,7 @@ RSpec.describe 'bit_field/type/wo' do
           .i_value            ('0),
           .i_mask             ('1),
           .o_value            (o_register_2_bit_field_0[i]),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -293,7 +293,7 @@ RSpec.describe 'bit_field/type/wo' do
           .i_value            ('0),
           .i_mask             ('1),
           .o_value            (o_register_3_bit_field_0[i][j]),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -318,7 +318,7 @@ RSpec.describe 'bit_field/type/wo' do
           .i_value            ('0),
           .i_mask             ('1),
           .o_value            (o_register_4_bit_field_0[i][j][k]),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -343,7 +343,7 @@ RSpec.describe 'bit_field/type/wo' do
           .i_value            ('0),
           .i_mask             ('1),
           .o_value            (o_register_file_5_register_file_0_register_0_bit_field_0[i][j][k][l][m]),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
     end
