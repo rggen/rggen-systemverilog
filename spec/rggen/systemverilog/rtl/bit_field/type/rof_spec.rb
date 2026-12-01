@@ -53,7 +53,7 @@ RSpec.describe 'bit_field/type/rof' do
           .i_value            (INITIAL_VALUE),
           .i_mask             ('1),
           .o_value            (),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -76,7 +76,7 @@ RSpec.describe 'bit_field/type/rof' do
           .i_value            (INITIAL_VALUE),
           .i_mask             ('1),
           .o_value            (),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -99,7 +99,7 @@ RSpec.describe 'bit_field/type/rof' do
           .i_value            (INITIAL_VALUE),
           .i_mask             ('1),
           .o_value            (),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -122,7 +122,7 @@ RSpec.describe 'bit_field/type/rof' do
           .i_value            (INITIAL_VALUE),
           .i_mask             ('1),
           .o_value            (),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
     end

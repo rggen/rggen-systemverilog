@@ -382,7 +382,7 @@ RSpec.describe 'bit_field/type/ro' do
           .i_value            (i_register_0_bit_field_0),
           .i_mask             ('1),
           .o_value            (),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -406,7 +406,7 @@ RSpec.describe 'bit_field/type/ro' do
           .i_value            (register_if[1].value[1+:1]),
           .i_mask             ('1),
           .o_value            (),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -430,7 +430,7 @@ RSpec.describe 'bit_field/type/ro' do
           .i_value            (i_register_0_bit_field_2),
           .i_mask             ('1),
           .o_value            (),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -454,7 +454,7 @@ RSpec.describe 'bit_field/type/ro' do
           .i_value            (register_if[1].value[16+:8]),
           .i_mask             ('1),
           .o_value            (),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -478,7 +478,7 @@ RSpec.describe 'bit_field/type/ro' do
           .i_value            (i_register_2_bit_field_0),
           .i_mask             ('1),
           .o_value            (),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -502,7 +502,7 @@ RSpec.describe 'bit_field/type/ro' do
           .i_value            (i_register_3_bit_field_0[i]),
           .i_mask             ('1),
           .o_value            (),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -526,7 +526,7 @@ RSpec.describe 'bit_field/type/ro' do
           .i_value            (register_if[4].value[4+:4]),
           .i_mask             ('1),
           .o_value            (),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -550,7 +550,7 @@ RSpec.describe 'bit_field/type/ro' do
           .i_value            (register_if[4].value[8+4*i+:4]),
           .i_mask             ('1),
           .o_value            (),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -574,7 +574,7 @@ RSpec.describe 'bit_field/type/ro' do
           .i_value            (i_register_5_bit_field_0[i][j]),
           .i_mask             ('1),
           .o_value            (),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -598,7 +598,7 @@ RSpec.describe 'bit_field/type/ro' do
           .i_value            (register_if[9+i].value[4+4*j+:4]),
           .i_mask             ('1),
           .o_value            (),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -622,7 +622,7 @@ RSpec.describe 'bit_field/type/ro' do
           .i_value            (register_if[13].value[4+:4]),
           .i_mask             ('1),
           .o_value            (),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -646,7 +646,7 @@ RSpec.describe 'bit_field/type/ro' do
           .i_value            (i_register_8_bit_field_0[i][j][k]),
           .i_mask             ('1),
           .o_value            (),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -670,7 +670,7 @@ RSpec.describe 'bit_field/type/ro' do
           .i_value            (register_if[18+2*i+j].value[4+4*k+:4]),
           .i_mask             ('1),
           .o_value            (),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -694,7 +694,7 @@ RSpec.describe 'bit_field/type/ro' do
           .i_value            (register_if[22].value[4+:4]),
           .i_mask             ('1),
           .o_value            (),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -718,7 +718,7 @@ RSpec.describe 'bit_field/type/ro' do
           .i_value            (i_register_file_11_register_file_0_register_0_bit_field_0[i][j][k][l][m]),
           .i_mask             ('1),
           .o_value            (),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -742,7 +742,7 @@ RSpec.describe 'bit_field/type/ro' do
           .i_value            (register_if[39+5*(2*i+j)+2*k+l].value[4+4*m+:4]),
           .i_mask             ('1),
           .o_value            (),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -766,7 +766,7 @@ RSpec.describe 'bit_field/type/ro' do
           .i_value            (register_if[39+5*(2*i+j)+4].value[4+:4]),
           .i_mask             ('1),
           .o_value            (),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
     end

@@ -195,7 +195,7 @@ RSpec.describe 'bit_field/type/rc' do
   end
 
   context '参照信号を持つ場合' do
-    it '出力ポート#value_unmaskedを持つ' do
+    it '出力ポート#value_maskedを持つ' do
       bit_fields = create_bit_fields do
         byte_size 256
 
@@ -246,79 +246,79 @@ RSpec.describe 'bit_field/type/rc' do
       end
 
       expect(bit_fields[0]).to have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_0_bit_field_0_unmasked', direction: :output, data_type: :logic, width: 1
+        :register_block, :value_masked,
+        name: 'o_register_0_bit_field_0_masked', direction: :output, data_type: :logic, width: 1
       )
 
       expect(bit_fields[1]).to have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_0_bit_field_1_unmasked', direction: :output, data_type: :logic, width: 2
+        :register_block, :value_masked,
+        name: 'o_register_0_bit_field_1_masked', direction: :output, data_type: :logic, width: 2
       )
 
       expect(bit_fields[2]).to have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_0_bit_field_2_unmasked', direction: :output, data_type: :logic, width: 4,
+        :register_block, :value_masked,
+        name: 'o_register_0_bit_field_2_masked', direction: :output, data_type: :logic, width: 4,
         array_size: [2]
       )
 
       expect(bit_fields[3]).to have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_1_bit_field_0_unmasked', direction: :output, data_type: :logic, width: 1,
+        :register_block, :value_masked,
+        name: 'o_register_1_bit_field_0_masked', direction: :output, data_type: :logic, width: 1,
         array_size: [4]
       )
 
       expect(bit_fields[4]).to have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_1_bit_field_1_unmasked', direction: :output, data_type: :logic, width: 2,
+        :register_block, :value_masked,
+        name: 'o_register_1_bit_field_1_masked', direction: :output, data_type: :logic, width: 2,
         array_size: [4]
       )
 
       expect(bit_fields[5]).to have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_1_bit_field_2_unmasked', direction: :output, data_type: :logic, width: 4,
+        :register_block, :value_masked,
+        name: 'o_register_1_bit_field_2_masked', direction: :output, data_type: :logic, width: 4,
         array_size: [4, 2]
       )
 
       expect(bit_fields[6]).to have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_2_bit_field_0_unmasked', direction: :output, data_type: :logic, width: 1,
+        :register_block, :value_masked,
+        name: 'o_register_2_bit_field_0_masked', direction: :output, data_type: :logic, width: 1,
         array_size: [2, 2]
       )
 
       expect(bit_fields[7]).to have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_2_bit_field_1_unmasked', direction: :output, data_type: :logic, width: 2,
+        :register_block, :value_masked,
+        name: 'o_register_2_bit_field_1_masked', direction: :output, data_type: :logic, width: 2,
         array_size: [2, 2]
       )
 
       expect(bit_fields[8]).to have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_2_bit_field_2_unmasked', direction: :output, data_type: :logic, width: 4,
+        :register_block, :value_masked,
+        name: 'o_register_2_bit_field_2_masked', direction: :output, data_type: :logic, width: 4,
         array_size: [2, 2, 2]
       )
 
       expect(bit_fields[9]).to have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_file_3_register_file_0_register_0_bit_field_0_unmasked', direction: :output, data_type: :logic, width: 1,
+        :register_block, :value_masked,
+        name: 'o_register_file_3_register_file_0_register_0_bit_field_0_masked', direction: :output, data_type: :logic, width: 1,
         array_size: [2, 2, 2, 2]
       )
 
       expect(bit_fields[10]).to have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_file_3_register_file_0_register_0_bit_field_1_unmasked', direction: :output, data_type: :logic, width: 2,
+        :register_block, :value_masked,
+        name: 'o_register_file_3_register_file_0_register_0_bit_field_1_masked', direction: :output, data_type: :logic, width: 2,
         array_size: [2, 2, 2, 2]
       )
 
       expect(bit_fields[11]).to have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_file_3_register_file_0_register_0_bit_field_2_unmasked', direction: :output, data_type: :logic, width: 4,
+        :register_block, :value_masked,
+        name: 'o_register_file_3_register_file_0_register_0_bit_field_2_masked', direction: :output, data_type: :logic, width: 4,
         array_size: [2, 2, 2, 2, 2]
       )
     end
   end
 
   context '参照信号を持たない場合' do
-    it '出力ポート#value_unmaskedを持たない' do
+    it '出力ポート#value_maskedを持たない' do
       bit_fields = create_bit_fields do
         byte_size 256
 
@@ -362,72 +362,72 @@ RSpec.describe 'bit_field/type/rc' do
       end
 
       expect(bit_fields[0]).to not_have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_0_bit_field_0_unmasked', direction: :output, data_type: :logic, width: 1
+        :register_block, :value_masked,
+        name: 'o_register_0_bit_field_0_masked', direction: :output, data_type: :logic, width: 1
       )
 
       expect(bit_fields[1]).to not_have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_0_bit_field_1_unmasked', direction: :output, data_type: :logic, width: 2
+        :register_block, :value_masked,
+        name: 'o_register_0_bit_field_1_masked', direction: :output, data_type: :logic, width: 2
       )
 
       expect(bit_fields[2]).to not_have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_0_bit_field_2_unmasked', direction: :output, data_type: :logic, width: 4,
+        :register_block, :value_masked,
+        name: 'o_register_0_bit_field_2_masked', direction: :output, data_type: :logic, width: 4,
         array_size: [2]
       )
 
       expect(bit_fields[3]).to not_have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_1_bit_field_0_unmasked', direction: :output, data_type: :logic, width: 1,
+        :register_block, :value_masked,
+        name: 'o_register_1_bit_field_0_masked', direction: :output, data_type: :logic, width: 1,
         array_size: [4]
       )
 
       expect(bit_fields[4]).to not_have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_1_bit_field_1_unmasked', direction: :output, data_type: :logic, width: 2,
+        :register_block, :value_masked,
+        name: 'o_register_1_bit_field_1_masked', direction: :output, data_type: :logic, width: 2,
         array_size: [4]
       )
 
       expect(bit_fields[5]).to not_have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_1_bit_field_2_unmasked', direction: :output, data_type: :logic, width: 4,
+        :register_block, :value_masked,
+        name: 'o_register_1_bit_field_2_masked', direction: :output, data_type: :logic, width: 4,
         array_size: [4, 2]
       )
 
       expect(bit_fields[6]).to not_have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_2_bit_field_0_unmasked', direction: :output, data_type: :logic, width: 1,
+        :register_block, :value_masked,
+        name: 'o_register_2_bit_field_0_masked', direction: :output, data_type: :logic, width: 1,
         array_size: [2, 2]
       )
 
       expect(bit_fields[7]).to not_have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_2_bit_field_1_unmasked', direction: :output, data_type: :logic, width: 2,
+        :register_block, :value_masked,
+        name: 'o_register_2_bit_field_1_masked', direction: :output, data_type: :logic, width: 2,
         array_size: [2, 2]
       )
 
       expect(bit_fields[8]).to not_have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_2_bit_field_2_unmasked', direction: :output, data_type: :logic, width: 4,
+        :register_block, :value_masked,
+        name: 'o_register_2_bit_field_2_masked', direction: :output, data_type: :logic, width: 4,
         array_size: [2, 2, 2]
       )
 
       expect(bit_fields[9]).to not_have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_file_3_register_file_0_register_0_bit_field_0_unmasked', direction: :output, data_type: :logic, width: 1,
+        :register_block, :value_masked,
+        name: 'o_register_file_3_register_file_0_register_0_bit_field_0_masked', direction: :output, data_type: :logic, width: 1,
         array_size: [2, 2, 2, 2]
       )
 
       expect(bit_fields[10]).to not_have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_file_3_register_file_0_register_0_bit_field_1_unmasked', direction: :output, data_type: :logic, width: 2,
+        :register_block, :value_masked,
+        name: 'o_register_file_3_register_file_0_register_0_bit_field_1_masked', direction: :output, data_type: :logic, width: 2,
         array_size: [2, 2, 2, 2]
       )
 
       expect(bit_fields[11]).to not_have_port(
-        :register_block, :value_unmasked,
-        name: 'o_register_file_3_register_file_0_register_0_bit_field_2_unmasked', direction: :output, data_type: :logic, width: 4,
+        :register_block, :value_masked,
+        name: 'o_register_file_3_register_file_0_register_0_bit_field_2_masked', direction: :output, data_type: :logic, width: 4,
         array_size: [2, 2, 2, 2, 2]
       )
     end
@@ -515,7 +515,7 @@ RSpec.describe 'bit_field/type/rc' do
           .i_value            ('0),
           .i_mask             ('1),
           .o_value            (o_register_0_bit_field_0),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -541,7 +541,7 @@ RSpec.describe 'bit_field/type/rc' do
           .i_value            ('0),
           .i_mask             (register_if[27].value[0+:1]),
           .o_value            (o_register_0_bit_field_1),
-          .o_value_unmasked   (o_register_0_bit_field_1_unmasked)
+          .o_value_masked     (o_register_0_bit_field_1_masked)
         );
       CODE
 
@@ -567,7 +567,7 @@ RSpec.describe 'bit_field/type/rc' do
           .i_value            ('0),
           .i_mask             ('1),
           .o_value            (o_register_0_bit_field_2),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -593,7 +593,7 @@ RSpec.describe 'bit_field/type/rc' do
           .i_value            ('0),
           .i_mask             (register_if[27].value[16+:8]),
           .o_value            (o_register_0_bit_field_3),
-          .o_value_unmasked   (o_register_0_bit_field_3_unmasked)
+          .o_value_masked     (o_register_0_bit_field_3_masked)
         );
       CODE
 
@@ -619,7 +619,7 @@ RSpec.describe 'bit_field/type/rc' do
           .i_value            ('0),
           .i_mask             ('1),
           .o_value            (o_register_1_bit_field_0),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -645,7 +645,7 @@ RSpec.describe 'bit_field/type/rc' do
           .i_value            ('0),
           .i_mask             ('1),
           .o_value            (o_register_2_bit_field_0[i]),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -671,7 +671,7 @@ RSpec.describe 'bit_field/type/rc' do
           .i_value            ('0),
           .i_mask             (register_if[27].value[8+:4]),
           .o_value            (o_register_2_bit_field_1[i]),
-          .o_value_unmasked   (o_register_2_bit_field_1_unmasked[i])
+          .o_value_masked     (o_register_2_bit_field_1_masked[i])
         );
       CODE
 
@@ -697,7 +697,7 @@ RSpec.describe 'bit_field/type/rc' do
           .i_value            ('0),
           .i_mask             ('1),
           .o_value            (o_register_3_bit_field_0[i][j]),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -723,7 +723,7 @@ RSpec.describe 'bit_field/type/rc' do
           .i_value            ('0),
           .i_mask             (register_if[27].value[8+:4]),
           .o_value            (o_register_3_bit_field_1[i][j]),
-          .o_value_unmasked   (o_register_3_bit_field_1_unmasked[i][j])
+          .o_value_masked     (o_register_3_bit_field_1_masked[i][j])
         );
       CODE
 
@@ -749,7 +749,7 @@ RSpec.describe 'bit_field/type/rc' do
           .i_value            ('0),
           .i_mask             ('1),
           .o_value            (o_register_4_bit_field_0[i][j][k]),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -775,7 +775,7 @@ RSpec.describe 'bit_field/type/rc' do
           .i_value            ('0),
           .i_mask             (register_if[27].value[8+:4]),
           .o_value            (o_register_4_bit_field_1[i][j][k]),
-          .o_value_unmasked   (o_register_4_bit_field_1_unmasked[i][j][k])
+          .o_value_masked     (o_register_4_bit_field_1_masked[i][j][k])
         );
       CODE
 
@@ -801,7 +801,7 @@ RSpec.describe 'bit_field/type/rc' do
           .i_value            ('0),
           .i_mask             ('1),
           .o_value            (o_register_file_5_register_file_0_register_0_bit_field_0[i][j][k][l][m]),
-          .o_value_unmasked   ()
+          .o_value_masked     ()
         );
       CODE
 
@@ -827,7 +827,7 @@ RSpec.describe 'bit_field/type/rc' do
           .i_value            ('0),
           .i_mask             (register_if[27].value[8+:4]),
           .o_value            (o_register_file_5_register_file_0_register_0_bit_field_1[i][j][k][l][m]),
-          .o_value_unmasked   (o_register_file_5_register_file_0_register_0_bit_field_1_unmasked[i][j][k][l][m])
+          .o_value_masked     (o_register_file_5_register_file_0_register_0_bit_field_1_masked[i][j][k][l][m])
         );
       CODE
     end

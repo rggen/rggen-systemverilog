@@ -10,8 +10,8 @@ RgGen.define_list_item_feature(:bit_field, :type, [:rc, :w0c, :w1c, :wc, :woc]) 
         name: "o_#{full_name}", width:, array_size:
       }
       if bit_field.reference?
-        output :value_unmasked, {
-          name: "o_#{full_name}_unmasked", width:, array_size:
+        output :value_masked, {
+          name: "o_#{full_name}_masked", width:, array_size:
         }
       end
     end
@@ -40,8 +40,8 @@ RgGen.define_list_item_feature(:bit_field, :type, [:rc, :w0c, :w1c, :wc, :woc]) 
       }[bit_field.type]
     end
 
-    def value_out_unmasked
-      (bit_field.reference? || nil) && value_unmasked[loop_variables]
+    def value_out_masked
+      (bit_field.reference? || nil) && value_masked[loop_variables]
     end
 
     def external_mask
