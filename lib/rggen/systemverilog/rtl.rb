@@ -35,6 +35,7 @@ RgGen.setup_plugin :'rggen-sv-rtl' do |plugin|
     'rtl/register/type/indirect',
     'rtl/register/type/maskable',
     'rtl/register/type/rw',
+    'rtl/register/interrupt',
     'rtl/bit_field/sv_rtl_top',
     'rtl/bit_field/type',
     'rtl/bit_field/type/counter',
