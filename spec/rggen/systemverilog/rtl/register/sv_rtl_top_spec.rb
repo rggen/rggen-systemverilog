@@ -8,7 +8,7 @@ RSpec.describe 'register/sv_rtl_top' do
     RgGen.enable(:global, [:address_width, :enable_wide_register])
     RgGen.enable(:register_block, [:name, :byte_size, :bus_width])
     RgGen.enable(:register_file, [:name, :offset_address, :size])
-    RgGen.enable(:register, [:name, :offset_address, :size, :type])
+    RgGen.enable(:register, [:name, :offset_address, :size, :type, :interrupt])
     RgGen.enable(:register, :type, [:external, :indirect])
     RgGen.enable(:bit_field, [:name, :bit_assignment, :type, :initial_value, :reference])
     RgGen.enable(:bit_field, :type, :rw)
@@ -171,9 +171,16 @@ RSpec.describe 'register/sv_rtl_top' do
           bit_field { bit_assignment lsb: 0, width: 2; type :rw; initial_value 0 }
         end
 
-        register_file do
-          name 'register_file_6'
+        register do
+          name 'register_6'
           offset_address 0x60
+          interrupt irq: ['bit_field_0']
+          bit_field { name 'bit_field_0'; bit_assignment lsb: 0, width: 1; type :rw; initial_value 0 }
+        end
+
+        register_file do
+          name 'register_file_7'
+          offset_address 0x70
           size [2, 2]
           register_file do
             name 'register_file_0'
@@ -188,8 +195,8 @@ RSpec.describe 'register/sv_rtl_top' do
         end
 
         register_file do
-          name 'register_file_7'
-          offset_address 0xA0
+          name 'register_file_8'
+          offset_address 0xB0
           size [2, step: 32]
           register_file do
             name 'register_file_0'
@@ -579,6 +586,62 @@ RSpec.describe 'register/sv_rtl_top' do
       CODE
 
       expect(registers[6]).to generate_code(:register_file, :top_down, <<~'CODE')
+        generate if (1) begin : g_register_6
+          rggen_bit_field_if #(32) bit_field_if();
+          `rggen_tie_off_unused_signals(32, 32'h00000001, bit_field_if)
+          rggen_default_register #(
+            .READABLE       (1),
+            .WRITABLE       (1),
+            .ADDRESS_WIDTH  (8),
+            .OFFSET_ADDRESS (8'h60),
+            .BUS_WIDTH      (32),
+            .DATA_WIDTH     (32),
+            .VALUE_WIDTH    (32)
+          ) u_register (
+            .i_clk        (i_clk),
+            .i_rst_n      (i_rst_n),
+            .register_if  (register_if[13]),
+            .bit_field_if (bit_field_if)
+          );
+          rggen_interrupt #(
+            .WIDTH        (32),
+            .SOURCE_BITS  (32'h00000001)
+          ) u_irq (
+            .i_clk    (i_clk),
+            .i_rst_n  (i_rst_n),
+            .i_source (bit_field_if.value),
+            .o_irq    (o_register_6_irq)
+          );
+          if (1) begin : g_bit_field_0
+            localparam bit INITIAL_VALUE = 1'h0;
+            rggen_bit_field_if #(1) bit_field_sub_if();
+            `rggen_connect_bit_field_if(bit_field_if, bit_field_sub_if, 0, 1)
+            rggen_bit_field #(
+              .WIDTH          (1),
+              .INITIAL_VALUE  (INITIAL_VALUE),
+              .SW_WRITE_ONCE  (0),
+              .TRIGGER        (0)
+            ) u_bit_field (
+              .i_clk              (i_clk),
+              .i_rst_n            (i_rst_n),
+              .bit_field_if       (bit_field_sub_if),
+              .o_write_trigger    (),
+              .o_read_trigger     (),
+              .i_sw_write_enable  ('1),
+              .i_hw_write_enable  ('0),
+              .i_hw_write_data    ('0),
+              .i_hw_set           ('0),
+              .i_hw_clear         ('0),
+              .i_value            ('0),
+              .i_mask             ('1),
+              .o_value            (o_register_6_bit_field_0),
+              .o_value_masked     ()
+            );
+          end
+        end endgenerate
+      CODE
+
+      expect(registers[7]).to generate_code(:register_file, :top_down, <<~'CODE')
         if (1) begin : g_register_0
           genvar k;
           genvar l;
@@ -590,14 +653,14 @@ RSpec.describe 'register/sv_rtl_top' do
                 .READABLE       (1),
                 .WRITABLE       (1),
                 .ADDRESS_WIDTH  (8),
-                .OFFSET_ADDRESS (8'h60+8'(16*(2*i+j))+8'(4*(2*k+l))),
+                .OFFSET_ADDRESS (8'h70+8'(16*(2*i+j))+8'(4*(2*k+l))),
                 .BUS_WIDTH      (32),
                 .DATA_WIDTH     (32),
                 .VALUE_WIDTH    (32)
               ) u_register (
                 .i_clk        (i_clk),
                 .i_rst_n      (i_rst_n),
-                .register_if  (register_if[13+4*(2*i+j)+2*k+l]),
+                .register_if  (register_if[14+4*(2*i+j)+2*k+l]),
                 .bit_field_if (bit_field_if)
               );
               if (1) begin : g_bit_field_0
@@ -622,7 +685,7 @@ RSpec.describe 'register/sv_rtl_top' do
                   .i_hw_clear         ('0),
                   .i_value            ('0),
                   .i_mask             ('1),
-                  .o_value            (o_register_file_6_register_file_0_register_0_bit_field_0[i][j][k][l]),
+                  .o_value            (o_register_file_7_register_file_0_register_0_bit_field_0[i][j][k][l]),
                   .o_value_masked     ()
                 );
               end
@@ -631,7 +694,7 @@ RSpec.describe 'register/sv_rtl_top' do
         end
       CODE
 
-      expect(registers[7]).to generate_code(:register_file, :top_down, <<~'CODE')
+      expect(registers[8]).to generate_code(:register_file, :top_down, <<~'CODE')
         if (1) begin : g_register_0
           genvar j;
           for (j = 0;j < 2;++j) begin : g
@@ -641,14 +704,14 @@ RSpec.describe 'register/sv_rtl_top' do
               .READABLE       (1),
               .WRITABLE       (1),
               .ADDRESS_WIDTH  (8),
-              .OFFSET_ADDRESS (8'ha0+8'(32*i)+8'(8*j)),
+              .OFFSET_ADDRESS (8'hb0+8'(32*i)+8'(8*j)),
               .BUS_WIDTH      (32),
               .DATA_WIDTH     (32),
               .VALUE_WIDTH    (32)
             ) u_register (
               .i_clk        (i_clk),
               .i_rst_n      (i_rst_n),
-              .register_if  (register_if[29+2*i+j]),
+              .register_if  (register_if[30+2*i+j]),
               .bit_field_if (bit_field_if)
             );
             if (1) begin : g_bit_field_0
@@ -673,7 +736,7 @@ RSpec.describe 'register/sv_rtl_top' do
                 .i_hw_clear         ('0),
                 .i_value            ('0),
                 .i_mask             ('1),
-                .o_value            (o_register_file_7_register_file_0_register_0_bit_field_0[i][j]),
+                .o_value            (o_register_file_8_register_file_0_register_0_bit_field_0[i][j]),
                 .o_value_masked     ()
               );
             end

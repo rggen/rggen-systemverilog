@@ -7,9 +7,8 @@ RgGen.define_simple_feature(:register, :sv_rtl_top) do
     build do
       unless register.bit_fields.empty?
         interface :bit_field_if, {
-          name: 'bit_field_if',
-          interface_type: 'rggen_bit_field_if',
-          parameter_values: [register.width]
+          name: 'bit_field_if', interface_type: 'rggen_bit_field_if',
+          parameter_values: [register.width], variables: ['value']
         }
       end
     end

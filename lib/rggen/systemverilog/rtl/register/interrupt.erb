@@ -1,0 +1,11 @@
+<% register.interrupts.each do |irq| %>
+rggen_interrupt #(
+  .WIDTH        (<%= width %>),
+  .SOURCE_BITS  (<%= source_bits(irq) %>)
+) u_<%= irq.name %> (
+  .i_clk    (<%= register_block.clock %>),
+  .i_rst_n  (<%= register_block.reset %>),
+  .i_source (<%= register.bit_field_if.value %>),
+  .o_irq    (<%= irq_port(irq)[loop_variables] %>)
+);
+<% end %>

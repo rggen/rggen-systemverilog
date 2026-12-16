@@ -80,10 +80,12 @@ module RgGen
         end
 
         def add_identifier(entity, name)
-          instance_variable_set("@#{name}", entity.identifier)
-          singleton_exec { attr_reader name }
+          (@entity_identifiers ||= {})[name] = entity.identifier
+          define_singleton_method(name) { entity_identifiers[__method__] }
           export(name)
         end
+
+        attr_reader :entity_identifiers
 
         def import_package(domain, package)
           @package_imports[domain].include?(package) ||
